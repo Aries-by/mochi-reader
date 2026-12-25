@@ -18,7 +18,7 @@
 - **系统分享**：PDF / TXT / Office 文档均可通过系统分享面板发送给微信、QQ 等应用。
 - **深色模式**：自动跟随系统，采用 iOS 深色语义色（纯黑背景、`#1C1C1E` 卡片、系统蓝）。
 - **iOS / Mochi 风格界面**：分组背景、圆角卡片、iOS 语义标签色、系统蓝强调色、悬浮胶囊工具条。
-- **正式版细节**：自适应图标（Adaptive Icon）、精简权限（仅存储读写）、无测试文案。
+- **正式版细节**：自适应图标（Adaptive Icon）、精简权限（仅存储读写）、无国内测试文案。
 
 ## 版本
 
@@ -30,7 +30,7 @@
 
 界面参考 [feice11/mochi-compose](https://github.com/feice11/mochi-compose) 的 iOS 主题规范，使用纯 Android View + Canvas 自绘实现，不引入 Compose 运行时，以保持安装包轻量。
 
-核心源码位于 `app/src/main/java/com/uc/office/reader/`：
+仓库当前已开放的自写模块位于 `app/src/main/java/com/uc/office/reader/`：
 
 | 文件 | 说明 |
 | --- | --- |
@@ -38,21 +38,17 @@
 | `RecentActivity.java` | 完整最近打开列表（每页 15 条、分页、长按删除） |
 | `RecentStore.java` | 最近打开记录存储、去重、上限、时间格式化 |
 | `RecentViews.java` | 最近记录行与公共 iOS 列表视图 |
-| `ReaderEntryActivity.java` | 外部/内部文件入口、复制到私有目录、类型分发、记录最近打开 |
-| `IosUi.java` | iOS 浅色/深色语义色与通用 UI 工具 |
+| `IosUi.java` | iOS 浅色 / 深色语义色与通用 UI 工具 |
 | `IconView.java` | Canvas 自绘线性图标 |
-| `IosPdfReaderActivity.java` | PDF 阅读器与阅读进度 |
-| `IosTxtReaderActivity.java` | TXT 阅读器、编码识别、字号与滚动进度 |
 | `ProgressStore.java` | 阅读进度持久化 |
-| `StandaloneOfficeProxyHandler.java` | Office 独立版代理：仅保留本地功能，屏蔽夸克云端能力 |
+
+> 说明：文件入口（`ReaderEntryActivity`）、PDF / TXT 阅读器与 Office 代理模块与基础包的资源和接口耦合较深，将在整理依赖后补充到仓库。
 
 ## 构建说明（重要）
 
 本仓库**只开源本项目自写的阅读器外壳、界面与 PDF/TXT/最近记录等代码**。
 
 Word / Excel / PPT 的本地渲染引擎来自第三方专有组件（从用户自行提供的夸克安装包中提取），受原权利人版权保护，**不包含在本仓库中**，也不随仓库分发。构建完整 APK 需要你自行合法获取相应基础包，并按 [docs/BUILDING.md](docs/BUILDING.md) 的说明合并与编译。
-
-PDF / TXT / 首页 / 最近打开等代码不依赖专有引擎，可直接阅读、复用。
 
 ## 许可证
 
